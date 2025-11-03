@@ -1,0 +1,57 @@
+.card-body, .card-footer{
+    background-color: white;
+}
+
+/* Por defecto todas las cards tienen transición */
+.cards-panel .card {
+    transition: all 0.3s ease;
+}
+
+/* Cuando hay hover en el contenedor, todas las cards se opacan y se desenfocan */
+.cards-panel:hover .card {
+    opacity: 0.5;
+    filter: blur(1px);
+}
+
+/* La card que está siendo "hovered" se mantiene enfocada y con sombra */
+.cards-panel .card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    transform: scale(1.02);
+    opacity: 1;
+    filter: none;
+    z-index: 1;
+}
+
+/* Imagen crece suavemente */
+.cards-panel .card:hover .iconos_panel {
+    transform: scale(1.2);
+}
+
+.iconos_panel {
+    max-width: 20%;
+    height: auto;
+    object-fit: contain;
+    transition: all 0.2s ease-in-out;
+}
+
+.nombre_opciones_panel{
+    text-align: center;
+    font-size: 20px;
+}
+
+/* Evitar que en pantallas pequeñas la imagen sea muy pequeña */
+@media (max-width: 768px) {
+    .iconos_panel {
+        max-width: 80px;
+    }
+}
+
+@media (max-width: 576px) {
+    .iconos_panel {
+        max-width: 70px;
+    }
+}
+
+/* .widget-user .widget-user-username {
+    font-size: 30px !important;
+} */

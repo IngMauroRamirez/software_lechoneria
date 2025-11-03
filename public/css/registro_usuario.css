@@ -1,0 +1,147 @@
+/* Para la burbuja de comentario */
+.formulario_contenedor {
+    position: relative;
+    display: inline-block;
+    padding-top: 60px; /* espacio para el cerdito */
+}
+
+/* Cerdito en círculo */
+.insignia_registro {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -25%); /* centrar horizontal y subir */
+    width: 120px;
+    height: 120px;
+    border: 2px solid #8B0000;
+    border-radius: 50%;
+    background: #fff5e1; /* mismo color que el fondo del form */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.insignia_registro img {
+    max-width: 80%;
+    height: auto;
+}
+
+.burbuja {
+    position: absolute;
+    top: -52px;
+    left: 65%;
+    transform: translateX(-38%);
+    border: 2px solid #B22222;
+    padding: 2px 5px;
+    border-radius: 12px;
+    font-size: 12px;
+    max-width: 200px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+
+.burbuja:before, .burbuja:after  {
+	content: ' ';
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+.comentario::before, .comentario::after{
+    left: -10px;
+    bottom: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: #FFF5E1;
+    border: 3px solid #B22222;
+    border-radius: 28px;
+}
+
+.comentario::after {
+    left: -13px;
+    bottom: -10px;
+    width: 15px;
+    height: 15px;
+    border: 3px solid #B22222;
+    border-radius: 28px;
+}
+
+.burbuja p img {
+    max-width: 9.5%;
+    height: auto;
+}
+
+/* para mostrar en formulario de registro cuando la burbuja no se ve */
+.opcional_obligatorio{
+    display: none;
+}
+
+.icono_obligatorio_mensaje {
+    max-width: 1.8%; 
+    height: auto;
+}
+
+/* SE MODIIFCAN CIERTAS PROPIEDADES PARA DIFERENTES PANTALLAS */
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (min-width: 300px) and (max-width: 499.98px) {
+    .burbuja {
+        /* transform: translateX(18%); */
+        display: none;
+    }
+    .opcional_obligatorio{
+        display: block;
+    }
+
+    .icono_obligatorio_mensaje {
+        max-width: 6%; 
+        height: auto;
+    }
+}
+
+@media (min-width: 500px) and (max-width: 575.98px) {
+    .burbuja {
+        /* transform: translateX(-3%); */
+        display: none;
+    }
+
+    .opcional_obligatorio{
+        display: block;
+    }
+
+    .icono_obligatorio_mensaje {
+        max-width: 6%; 
+        height: auto;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .burbuja {
+        transform: translateX(-5%);
+    }
+
+    .obligatorio {
+        max-width: 8%;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .burbuja {
+        transform: translateX(-18%);
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .burbuja {
+        transform: translateX(-25%);
+    }
+}
+
+@media (min-width: 1400px){
+    .burbuja {
+        transform: translateX(-48%);
+    }
+}

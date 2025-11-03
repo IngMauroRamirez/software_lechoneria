@@ -1,0 +1,166 @@
+/* Cambiamos la fuente para todos los blade. */
+@font-face {
+    font-family: 'FuenteCascada';
+    src: url('/fonts/CascadiaCode-Italic.ttf') format('truetype');
+    font-weight: normal;
+}
+body{
+    font-family: 'FuenteCascada';
+}
+
+/* fondo para los blade */
+.content-wrapper{
+    background-color: #FFF5E1;
+}
+
+/* Para todos los elementos p, label, h1 */
+a, p, label, h2, td, .modal-title, .opcion{
+    color: #5C4033;
+    font-weight: bold;
+}
+
+/* para todos los formularios */
+.formulario_contenido {
+    border: 2px solid #B22222;
+    border-radius: 8px;
+    padding: 1.7rem;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(92, 64, 51, 0.2);
+}
+
+.form-group > input {
+    background-color: #FFF5E1;
+    border-bottom-color: #B22222;
+}
+
+.form-control:disabled{
+    background-color: #b55050 !important;
+}
+
+/* para todos los selectores select2 */
+.select2-container--bootstrap4 .select2-selection{
+    border:none !important;
+    border-bottom: 2px solid #B22222 !important;
+    box-shadow: inherit !important;
+    background-color: transparent !important;
+}
+
+/* para labels con botones */
+.transparente{
+    color: transparent;
+}
+
+.btn_accion_formulario{
+    background-color: #b55050;
+    color: white;
+}
+.btn_accion_formulario:hover{
+    background-color: #8B1A1A;
+}
+
+/* para los modales */
+.modal-header, .modal-body, .modal-footer {
+    background-color: #FFF5E1;
+}
+
+/* para campos obligatorios */
+.obligatorio {
+    max-width: 3.6%; 
+    height: auto;
+}
+
+/* campos obligatorios en modales */
+.obligatorio_modal {
+    max-width: 5.6%; 
+    height: auto;
+}
+
+/* icono de retorno */
+.retorno {
+    max-width: 13%; 
+    height: auto;
+}
+
+/* icono importante */
+.importante {
+    max-width: 8%;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* 
+    EN CASO DE REDIMENSIONAR ESTILOS PARA DISTINTOS TIPOS DE PANTALLA SE
+    INGRESAN LAS CLASES A LAS MEDIA QUERIES
+*/
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+    .retorno {
+        max-width: 20%;
+    }
+    
+    .obligatorio {
+        max-width: 6%;
+    }
+
+    .obligatorio_modal {
+        max-width: 5.6%; 
+        height: auto;
+    }
+
+    .importante {
+        max-width: 10%;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .retorno {
+        max-width: 20%;
+    }
+
+    .obligatorio_modal {
+        max-width: 8.6%; 
+        height: auto;
+    }
+
+    .importante {
+        max-width: 15%;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .retorno {
+        max-width: 20%;
+    }
+    
+    .obligatorio {
+        max-width: 9%;
+    }
+
+    .obligatorio_modal {
+        max-width: 9.6%; 
+        height: auto;
+    }
+
+    .importante {
+        max-width: 15%;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .retorno {
+        max-width: 20%;
+    }
+    
+    .obligatorio {
+        max-width: 7%;
+    }
+
+    .obligatorio_modal {
+        max-width: 7.6%; 
+        height: auto;
+    }
+}

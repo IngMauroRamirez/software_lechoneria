@@ -1,0 +1,263 @@
+/* Para la bubble de comentaries */
+.formulario_contenedor_busqueda_usuario {
+  /* position: relative;
+  display: inline-block; */
+  padding-top: 60px; /* espacio para el cerdito */
+}
+
+/* Cerdito en círculo */
+.insignia_busqueda_usuario {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -25%); /* centrar horizontal y subir */
+  width: 120px;
+  height: 120px;
+  border: 2px solid #8B0000;
+  border-radius: 50%;
+  background: #fff5e1; /* mismo color que el fondo del form */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.insignia_busqueda_usuario img {
+    max-width: 80%;
+    height: auto;
+}
+
+.burbuja_busqueda_usuario {
+  position: absolute;
+  top: -52px;
+  left: 65%;
+  transform: translateX(-38%);
+  border: 2px solid #B22222;
+  padding: 2px 5px;
+  border-radius: 12px;
+  font-size: 12px;
+  max-width: 200px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+
+.burbuja_busqueda_usuario:before, .burbuja_busqueda_usuario:after  {
+	content: ' ';
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+.comentario_busqueda_usuario::before, .comentario_busqueda_usuario::after{
+  left: -10px;
+  bottom: -8px;
+  width: 20px;
+  height: 20px;
+  background-color: #FFF5E1;
+  border: 3px solid #B22222;
+  border-radius: 28px;
+}
+
+.comentario_busqueda_usuario::after {
+  left: -13px;
+  bottom: -10px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid #B22222;
+  border-radius: 28px;
+}
+
+.burbuja_busqueda_usuario p img {
+  max-width: 9.5%;
+  height: auto;
+}
+
+/* para mostrar en formulario de registro cuando la burbuja_busqueda_usuario no se ve */
+.opcional_obligatorio_busqueda_usuario{
+    display: none;
+}
+
+/* mensaje de convensiones */
+.convensiones_modulo_usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.convensiones_modulo_usuarios .opcion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.convensiones_modulo_usuarios img {
+  width: 18px; 
+  height: 18px; 
+  object-fit: contain;
+}
+
+.mensaje_importante {
+  background: #fffbea;           /* fondo suave */
+  border-left: 4px solid #B22222;/* línea lateral tipo alerta */
+  padding: 12px 16px;
+  border-radius: 8px;
+  max-width: 700px;              /* ancho controlado */
+  margin: 12px 0;
+}
+
+.mensaje {
+  display: flex;
+  align-items: flex-start; /* alinear arriba */
+  gap: 12px;
+}
+
+.mensaje p {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* iconos tabla usuarios */
+.iconos_edicion {
+  width: 20px;
+  height: auto;
+  max-width: 100%;
+  cursor: pointer;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Contenedor de la tabla */
+#resultados_usuario.dataTable {
+  background-color: #FFF5E1;
+  border: 2px solid #B22222;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Encabezados */
+#resultados_usuario thead th, .dt-scroll-head thead th {
+  background-color: #B22222;
+  color: white;
+  padding: 10px;
+  border-bottom: 2px solid #8B1A1A;
+}
+
+/* Filas alternas (aunque ya usas table-striped de Bootstrap, aquí reforzamos con un tono acorde) */
+#resultados_usuario tbody tr:nth-child(even) {
+  background-color: #FFF0D9; /* un beige más oscuro */
+}
+
+/* Hover en filas */
+#resultados_usuario tbody tr:hover {
+  background-color: rgba(244, 197, 66, 0.2); /* amarillo empanada translúcido */
+}
+
+/* Celdas */
+#resultados_usuario td {
+  padding: 8px;
+  vertical-align: middle;
+}
+
+/* Estilos para imágenes de acción */
+#resultados_usuario td img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: transform 0.2s ease;
+}
+#resultados_usuario td img:hover {
+  transform: scale(1.2);
+}
+
+/* Paginación activa */
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background-color: #B22222 !important;
+  color: white !important;
+  border: 1px solid #8B1A1A;
+}
+
+/* Paginación hover */
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background-color: #F4C542 !important;
+  color: #333 !important;
+  border: 1px solid #E0B52D;
+}
+
+/* Buscador y selector de registros */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  border: 1px solid #B22222;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+/* SE MODIIFCAN CIERTAS PROPIEDADES PARA DIFERENTES PANTALLAS */
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (min-width: 300px) and (max-width: 499.98px) {
+    .burbuja_busqueda_usuario {
+        /* transform: translateX(18%); */
+        display: none;
+    }
+    .opcional_obligatorio_busqueda_usuario{
+        display: block;
+    }
+
+    .icono_obligatorio_mensaje {
+        max-width: 6%; 
+        height: auto;
+    }
+}
+
+@media (min-width: 500px) and (max-width: 575.98px) {
+    .burbuja_busqueda_usuario {
+        /* transform: translateX(-3%); */
+        display: none;
+    }
+
+    .opcional_obligatorio_busqueda_usuario{
+        display: block;
+    }
+
+    .icono_obligatorio_mensaje {
+        max-width: 6%; 
+        height: auto;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .burbuja_busqueda_usuario {
+        transform: translateX(-5%);
+    }
+
+    .obligatorio {
+        max-width: 8%;
+    }
+
+    .iconos_edicion {
+        width: 16px; /* un poco más pequeño en móviles */
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .burbuja_busqueda_usuario {
+        transform: translateX(-18%);
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .burbuja_busqueda_usuario {
+        transform: translateX(-25%);
+    }
+}
+
+@media (min-width: 1400px){
+    .burbuja_busqueda_usuario {
+        transform: translateX(-48%);
+    }
+}
